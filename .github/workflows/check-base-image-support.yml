@@ -11,7 +11,7 @@ on:
 
 jobs:
   check-support:
-    uses: dadatuputi/bwgc_workflows/.github/workflows/check-alpine-support.yml@3e137f8ccf412d4784ed0d8b24ca77e6d73062d0 # v1.1.3
+    uses: dadatuputi/bwgc_workflows/.github/workflows/check-alpine-support.yml@963cb5b625672614aa06cc2d28521a2cb54b7038 # v1.2.0
     permissions:
       contents: read
       issues: write
