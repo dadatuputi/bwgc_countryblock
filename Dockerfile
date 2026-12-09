@@ -3,7 +3,7 @@
 # still arrive automatically: rebuild-on-updates.yml rebuilds when packages fall
 # behind, and check-base-image-support.yml warns before the branch leaves
 # support.
-FROM alpine:3.24
+FROM alpine:3.25
 
 # apk upgrade first: the base image's own packages (apk-tools, for one) can lag
 # the repository index, and the nightly rebuild only helps if it brings them up
