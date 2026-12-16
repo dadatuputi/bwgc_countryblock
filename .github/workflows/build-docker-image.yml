@@ -34,7 +34,7 @@ on:
 
 jobs:
   build:
-    uses: dadatuputi/bwgc_workflows/.github/workflows/build-image.yml@3e137f8ccf412d4784ed0d8b24ca77e6d73062d0 # v1.1.3
+    uses: dadatuputi/bwgc_workflows/.github/workflows/build-image.yml@963cb5b625672614aa06cc2d28521a2cb54b7038 # v1.2.0
     with:
       test-image: bwgc_countryblock:test
       ref: ${{ inputs.ref }}
