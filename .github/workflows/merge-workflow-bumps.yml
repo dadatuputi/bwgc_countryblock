@@ -12,7 +12,7 @@ on:
 jobs:
   merge:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: dadatuputi/bwgc_workflows/.github/workflows/merge-workflow-bumps.yml@963cb5b625672614aa06cc2d28521a2cb54b7038 # v1.2.0
+    uses: dadatuputi/bwgc_workflows/.github/workflows/merge-workflow-bumps.yml@c145312a86522d38b75bd0b33f4610cde9ef9351 # v1.3.0
     with:
       pr-number: ${{ inputs.pr || github.event.pull_request.number }}
     permissions:
