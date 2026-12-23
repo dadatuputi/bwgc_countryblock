@@ -5,7 +5,7 @@ LOG=/var/log/block.log
 sed -i "/bash \\/block\\.sh update/d" /etc/crontabs/root
 printf "Removing any existing crontab entries for block.sh\n" >> $LOG
 case "$COUNTRYBLOCK_SCHEDULE" in
-  *[!0-9*,/\ ---]*|"")
+  *[!0-9A-Za-z*,/\ ---]*|"")
     ERR="has unexpected characters or is empty" ;;
   *)
     if [ "$(printf '%s' "$COUNTRYBLOCK_SCHEDULE" | wc -w)" -ne 5 ]; then

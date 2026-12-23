@@ -11,5 +11,8 @@ done
 COUNTRYBLOCK_SCHEDULE="0 0 * * *" LOG=/dev/null sh /block_init.sh true >/dev/null 2>&1
 pkill crond 2>/dev/null
 assert_contains "$(cat /etc/crontabs/root)" "0 0 * * * bash /block.sh update" "a good schedule is added"
+COUNTRYBLOCK_SCHEDULE="0 4 * * sun" LOG=/dev/null sh /block_init.sh true >/dev/null 2>&1
+pkill crond 2>/dev/null
+assert_contains "$(cat /etc/crontabs/root)" "0 4 * * sun bash /block.sh update" "a day name is accepted"
 cp /tmp/crontab.saved /etc/crontabs/root
 rm -f /tmp/crontab.saved

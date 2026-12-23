@@ -273,12 +273,11 @@ if [ "$1" == "start" ]; then
     # backend goes first so the ipsets it references can then be destroyed.
     cleanup_other_backend
     cleanup
+    trap "cleanup; exit 0" SIGINT SIGTERM EXIT
     setup
     update
 
-    # Sleep indefinitely waiting for SIGTERM
     printf "$0: waiting for SIGINT or SIGTERM to clean up\n" >> $LOG
-    trap "cleanup; exit 0" SIGINT SIGTERM EXIT
     sleep inf &
     wait
 
