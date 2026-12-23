@@ -258,8 +258,9 @@ update() {
 
         # Add each IP address from the downloaded list into the ipset
         if [[ -f "$zonefile" ]]; then
-            process_zone_file "$zonefile" "$country"
-            printf "Added %b subnets to %b ipset\n" "$(wc -l $zonefile)" "$country" >> $LOG
+            if process_zone_file "$zonefile" "$country"; then
+                printf "Loaded %s ranges into the %s ipset\n" "$(ipset list -t "$country" | sed -n 's/^Number of entries: //p')" "$country" >> $LOG
+            fi
         else
             echo "Error: Zone file $zonefile not found" >> $LOG
         fi
@@ -272,12 +273,11 @@ if [ "$1" == "start" ]; then
     # backend goes first so the ipsets it references can then be destroyed.
     cleanup_other_backend
     cleanup
+    trap "cleanup; exit 0" SIGINT SIGTERM EXIT
     setup
     update
 
-    # Sleep indefinitely waiting for SIGTERM
     printf "$0: waiting for SIGINT or SIGTERM to clean up\n" >> $LOG
-    trap "cleanup; exit 0" SIGINT SIGTERM EXIT
     sleep inf &
     wait
 
