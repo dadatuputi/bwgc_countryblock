@@ -258,8 +258,9 @@ update() {
 
         # Add each IP address from the downloaded list into the ipset
         if [[ -f "$zonefile" ]]; then
-            process_zone_file "$zonefile" "$country"
-            printf "Added %b subnets to %b ipset\n" "$(wc -l $zonefile)" "$country" >> $LOG
+            if process_zone_file "$zonefile" "$country"; then
+                printf "Loaded %s ranges into the %s ipset\n" "$(ipset list -t "$country" | sed -n 's/^Number of entries: //p')" "$country" >> $LOG
+            fi
         else
             echo "Error: Zone file $zonefile not found" >> $LOG
         fi

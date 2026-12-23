@@ -37,6 +37,7 @@ jobs:
     uses: dadatuputi/bwgc_workflows/.github/workflows/build-image.yml@ecf7ac424442b12c6a133080903359c6f765ecfe # v1.3.0
     with:
       test-image: bwgc_countryblock:test
+      shellcheck: true
       ref: ${{ inputs.ref }}
     permissions:
       contents: read

@@ -31,4 +31,5 @@ docker run --rm --cap-add NET_ADMIN \
 	-e TEST_BACKENDS="${TEST_BACKENDS:-}" \
 	-v "$ROOT/tests:/tests:ro" \
 	-v "$ROOT/scripts/block.sh:/block.sh:ro" \
+	-v "$ROOT/scripts/block_init.sh:/block_init.sh:ro" \
 	--entrypoint bash "$IMAGE" /tests/in-container.sh
