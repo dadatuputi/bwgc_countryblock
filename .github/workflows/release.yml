@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   release:
-    uses: dadatuputi/bwgc_workflows/.github/workflows/tag-release.yml@ecf7ac424442b12c6a133080903359c6f765ecfe # v1.3.0
+    uses: dadatuputi/bwgc_workflows/.github/workflows/tag-release.yml@8e74d81208556169ea920b0c3742dbbf65ae5451 # v1.3.4
     with:
       bump: ${{ inputs.bump }}
     permissions:
