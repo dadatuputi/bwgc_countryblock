@@ -18,7 +18,7 @@ jobs:
   # major tag (e.g. :1) newer deployments follow. Each is checked and
   # rebuilt on its own.
   check:
-    uses: dadatuputi/bwgc_workflows/.github/workflows/check-for-updates.yml@ecf7ac424442b12c6a133080903359c6f765ecfe # v1.3.0
+    uses: dadatuputi/bwgc_workflows/.github/workflows/check-for-updates.yml@8e74d81208556169ea920b0c3742dbbf65ae5451 # v1.3.4
 
   build:
     needs: check
@@ -31,7 +31,7 @@ jobs:
       security-events: write
 
   check-release:
-    uses: dadatuputi/bwgc_workflows/.github/workflows/check-for-updates.yml@ecf7ac424442b12c6a133080903359c6f765ecfe # v1.3.0
+    uses: dadatuputi/bwgc_workflows/.github/workflows/check-for-updates.yml@8e74d81208556169ea920b0c3742dbbf65ae5451 # v1.3.4
     with:
       release: true
 
@@ -52,6 +52,6 @@ jobs:
     # on its own, so this fires only during genuinely quiet stretches.
     needs: [check, check-release]
     if: needs.check.outputs.needs_build == 'false' && needs.check-release.outputs.needs_build == 'false'
-    uses: dadatuputi/bwgc_workflows/.github/workflows/keepalive.yml@ecf7ac424442b12c6a133080903359c6f765ecfe # v1.3.0
+    uses: dadatuputi/bwgc_workflows/.github/workflows/keepalive.yml@8e74d81208556169ea920b0c3742dbbf65ae5451 # v1.3.4
     permissions:
       contents: write
