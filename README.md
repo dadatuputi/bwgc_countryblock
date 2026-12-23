@@ -13,7 +13,6 @@ The `:master` tag, which bitwarden_gcloud deployments older than v3.1.0 use, kee
 * Capabilities (`cap_add`):
   * `NET_ADMIN`
   * `NET_RAW`
-* `privileged: true`
 * `network_mode: "host"`
 
 
@@ -24,3 +23,4 @@ The `:master` tag, which bitwarden_gcloud deployments older than v3.1.0 use, kee
 | COUNTRIES              | Space separated list of countries' ISO 3166-1 alpha-2 code (e.g., CN HK AU) |
 | COUNTRYBLOCK_SCHEDULE  | Cron expression for when to update the IP block list (e.g., 0 0 \* \* \*)   |
 | TZ                     | Timezone, optional                                                          |
+| IPTABLES               | Optional: `iptables-nft` or `iptables-legacy`, to override the backend the container detects |
