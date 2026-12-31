@@ -1,0 +1,13 @@
+name: Clean up old image versions (temporary dry run)
+
+on:
+  push:
+    branches: [claude/project-thread-mh73gi]
+
+jobs:
+  cleanup:
+    uses: dadatuputi/bwgc_workflows/.github/workflows/cleanup-images.yml@8dbbbaf03d28edbcfbd67808c5b9441167bd12d5
+    permissions:
+      packages: write
+    with:
+      dry-run: true
